@@ -1,0 +1,25 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/2329vs_e26ly_.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:"/_next/static/chunks/2-ue40fbvxqhl.js"
+6:I[22016,["$2","$5"],""]
+a:I[97367,["$2"],"OutletBoundary"]
+b:"$Sreact.suspense"
+d:"ViewportBoundary"
+e:I[97367,["$2"],"$d"]
+10:"MetadataBoundary"
+11:I[97367,["$2"],"$10"]
+13:I[68027,["$2"],"default",1]
+:HL["/_next/static/chunks/1zbno90np7kvv.css","style"]
+:HL["/_next/static/chunks/42qiy2l-pm6ig.css","style"]
+:HL["/_next/static/chunks/0o_wzc2h-cw4a.css","style"]
+8:X
+9:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"HS70Aa_page","children":[["$","h1",null,{"children":"Essa página não coube."}],["$","p",null,{"children":"O endereço não existe ou mudou de lugar."}],["$","p",null,{"children":["$","$L6",null,{"href":"/","children":"Voltar para o Cabe?"}]}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0o_wzc2h-cw4a.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/2-ue40fbvxqhl.js","async":true,"nonce":"$undefined"}]],["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":false,"v":null}}]]
+7:[["children",{"s":"/_not-found","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$8"},"c":"$Q9"}]]
+0:{"P":null,"c":["","_not-found",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1zbno90np7kvv.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/42qiy2l-pm6ig.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/2329vs_e26ly_.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"GKYbzq_variable","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){var d=document.documentElement,u=navigator.userAgent;\nif(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.dataset.os='ios';\nelse if(/Instagram/.test(u))d.dataset.inApp='';})();"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"HS70Aa_page","children":[["$","h1",null,{"children":"Essa página não coube."}],["$","p",null,{"children":"O endereço não existe ou mudou de lugar."}],["$","p",null,{"children":["$","$L6",null,{"href":"/","children":"Voltar para o Cabe?"}]}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0o_wzc2h-cw4a.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$Le",null,{"children":"$Lf"}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":"$L12"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$13",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1zbno90np7kvv.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/42qiy2l-pm6ig.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"-18d3CN0D82hXvDu1iduQ"}
+8:C
+f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#b9c6b4"}]]
+14:I[27201,["$2"],"IconMark"]
+c:null
+12:[["$","title","0",{"children":"Página não encontrada | Cabe?"}],["$","meta","1",{"name":"application-name","content":"Cabe?"}],["$","link","2",{"rel":"author","href":"https://gabriieelreeis.github.io/"}],["$","meta","3",{"name":"author","content":"Gabriel Reis"}],["$","link","4",{"rel":"icon","href":"/icon.png?icon.07diyerxvvlfj.png","sizes":"512x512","type":"image/png"}],["$","$L14","5",{}]]
