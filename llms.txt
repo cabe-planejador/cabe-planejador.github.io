@@ -1,0 +1,25 @@
+# Cabe?, planejador de quarto 3D
+
+> App para Android que monta um cômodo em 3D, com medidas, para ver se os móveis cabem antes de comprar. Em português. Versão de testes, grátis, baixada pelo próprio site.
+
+## O que a versão de testes faz
+
+- Começa por um home office, um quarto gamer ou um cômodo vazio; largura e comprimento de 2 a 5 m.
+- Mais de 50 peças, com medidas que podem ser ajustadas.
+- Avisa quando um móvel trava a porta, atravessa a parede, encosta em outro ou cobre a janela.
+- Planta e 3D, de dia e à noite, com duas versões para comparar (Opção A e Opção B).
+- Funciona sem internet e sem conta.
+- Android 10 ou mais novo. Não há versão para iPhone.
+
+## Páginas
+
+- [Início e download](https://cabe-planejador.github.io/): o app, como instalar e perguntas frequentes.
+- [O móvel cabe no quarto?](https://cabe-planejador.github.io/movel-cabe-no-quarto/): como medir, com exemplo numérico.
+- [Setup gamer em 3D](https://cabe-planejador.github.io/setup-gamer/): um quarto gamer de 3,60 × 3,40 m, peça por peça.
+- [Home office](https://cabe-planejador.github.io/home-office/): medidas de mesa e cadeira e como planejar em quarto pequeno.
+- [Privacidade](https://cabe-planejador.github.io/privacidade/): o site só conta visitas com o aceite do visitante; o app não usa a internet.
+
+## Contato
+
+- Instagram: https://www.instagram.com/cabe.planejador/
+- Autor: Gabriel Reis, https://gabriieelreeis.github.io/
