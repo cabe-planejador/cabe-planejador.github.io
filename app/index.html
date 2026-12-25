@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base href="/app/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Monte o seu cômodo em 3D e veja se os móveis cabem.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#b9c6b4">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Cabe?">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>Cabe?</title>
+  <link rel="manifest" href="manifest.json">
+<style>
+@font-face { font-family: 'Encode Sans'; src: url('assets/assets/fonts/EncodeSans.ttf'); font-weight: 400 700; font-stretch: 75% 125%; font-display: optional; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #b9c6b4; }
+#wait { position: fixed; inset: var(--top, 0px) 0 0 0; z-index: 10; background: #b9c6b4; display: grid; grid-template: '. ' 98px 'room' minmax(0, 1fr) 'say' auto / minmax(0, 1fr); color: #16302a; font: 400 15px/1.35 'Encode Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; transition: opacity 200ms ease; }
+#wait.gone { opacity: 0; pointer-events: none; }
+#wait .room[hidden] { visibility: hidden; display: block !important; }
+#wait .room { grid-area: room; min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: contain; }
+#wait .say { grid-area: say; min-height: 236px; padding: 18px 16px 24px; background: #f4f6f0; }
+#wait .in { max-width: 420px; margin: 0 auto; }
+#wait h1 { font-size: 18px; line-height: 1.25; font-weight: 700; }
+#wait p { margin-top: 10px; color: #4b6058; }
+#wait p:empty { display: none; }
+#wait a, #wait button { color: #16302a; font: inherit; font-weight: 700; }
+#wait .act { display: inline-flex; align-items: center; min-height: 48px; margin-top: 14px; padding: 0 20px; border: 0; border-radius: 4px; background: #f7cf00; text-decoration: none; cursor: pointer; }
+#wait .act[hidden] { display: none; }
+#wait :focus-visible { outline: 3px solid #16302a; outline-offset: 3px; }
+.tape { position: relative; height: 34px; margin-top: 14px; }
+.tape::before { content: ''; position: absolute; inset: 6px 0; border-radius: 2px; background: #cdd6ca; }
+.blade { position: absolute; inset: 6px auto 6px 0; width: calc(30px + var(--at, 0) * (100% - 60px)); border-radius: 2px 0 0 2px; transition: width 240ms linear;
+  background: repeating-linear-gradient(90deg, #17130a 0 1.5px, transparent 1.5px 50px), repeating-linear-gradient(90deg, #17130a 0 1px, transparent 1px 10px) 0 0 / 100% 45% no-repeat, #f7cf00; }
+.case { position: absolute; top: -6px; right: -30px; width: 60px; height: 34px; display: grid; place-items: center; border-radius: 7px; border: 5px solid #f7cf00; background: #16302a; color: #fff; font-weight: 700; font-size: 14px; line-height: 1; }
+[data-state='error'] .tape, [data-state='flat'] .tape { display: none; }
+[data-state='flat'] .room { opacity: 0.55; }
+@media (max-height: 620px) and (max-width: 999px) { #wait { grid-template-rows: 70px minmax(0, 1fr) auto; } #wait .say { min-height: 150px; padding: 12px 16px; } #wait p { margin-top: 6px; } }
+@media (min-width: 700px) and (max-width: 999px) and (min-height: 481px) and (orientation: landscape) { #wait { grid-template: 'room say' minmax(0, 1fr) / minmax(0, 1fr) 352px; } #wait .say { padding: 28px 16px; } }
+@media (min-width: 1000px) {
+  #wait { grid-template: '. side' 68px 'room side' minmax(0, 1fr) 'say side' 84px / minmax(0, 1fr) 388px; }
+  #wait::after { content: ''; grid-area: side; background: #f4f6f0; }
+  #wait .say { grid-area: auto; position: absolute; left: 0; right: 388px; top: 12px; min-height: 0; padding: 0 28px; background: none; }
+  #wait .in { max-width: none; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+  #wait h1 { font-size: 17px; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+  .tape { flex: 0 1 260px; margin: 0; }
+  #wait p { flex-basis: 100%; margin: 0; color: #16302a; max-width: 46em; }
+  #wait .act { margin: 10px 0 0; }
+}
+@media (min-width: 1280px) {
+  #wait { grid-template: 'shelf . side' 68px 'shelf room side' minmax(0, 1fr) / clamp(280px, 20.8vw, 340px) minmax(0, 1fr) clamp(340px, 24.7vw, 400px); }
+  #wait::before { content: ''; grid-area: shelf; background: #f4f6f0; }
+  #wait .say { left: clamp(280px, 20.8vw, 340px); right: clamp(340px, 24.7vw, 400px); padding: 0 20px; }
+}
+@media (min-width: 1280px) and (max-height: 780px) { #wait { grid-template-rows: 56px minmax(0, 1fr); } #wait .say { top: 6px; } }
+@media (prefers-reduced-motion: reduce) { .blade, #wait { transition: none; }
+  [data-state='building'] .blade { animation: none; } }
+#app { position: fixed; inset: var(--top, 0px) 0 0 0; }
+[data-state='building'] .blade { animation: breathe 1.4s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .7; } }
+#android { position: fixed; inset: 0 0 auto 0; height: 48px; z-index: 11; display: flex; align-items: center; gap: 12px; padding: 0 4px 0 16px; background: #16302a; color: #fff; font: 400 14px/1.25 'Encode Sans', system-ui, sans-serif; }
+#android[hidden] { display: none; }
+#android span { flex: 1; }
+#android a { color: #f7cf00; font-weight: 700; }
+#android button { width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 22px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="android" hidden>
+  <span>Tem o app para Android, que abre sem internet.</span>
+  <a href="/#baixar">Baixar</a>
+  <button type="button" aria-label="Fechar">&times;</button>
+</div>
+<div id="app"></div>
+<div id="wait" data-state="loading">
+  <img class="room" width="1100" height="1059" alt="" hidden>
+  <div class="say"><div class="in">
+    <h1 id="title" role="status">Abrindo o Cabe?</h1>
+    <div class="tape" role="progressbar" aria-labelledby="title" aria-valuemin="0" aria-valuemax="100" hidden><div class="blade"><span class="case">0%</span></div></div>
+    <p id="more"></p>
+    <a class="act" id="act" hidden></a>
+  </div></div>
+</div>
+<noscript><style>#wait .tape, #title { display: none }</style><p style="position:fixed;inset:auto 0 0;padding:16px;background:#f4f6f0">O Cabe? precisa do JavaScript ligado para abrir.</p></noscript>
+<script src="loading.js"></script>
+</body>
+</html>
