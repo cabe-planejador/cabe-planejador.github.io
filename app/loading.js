@@ -1,6 +1,6 @@
 'use strict';
 
-const sizes = {"main.dart.js":3492428,"canvaskit/canvaskit.wasm":7284602,"canvaskit/chromium/canvaskit.wasm":5428806,"assets/packages/flutter_scene/flutter_scene_generated/opengl_es/material.physical.cd85c4c6.shaderbundle":2283720,"assets/packages/flutter_scene/flutter_scene_generated/opengl_es/shaderbundle.base.9b7be096.shaderbundle":1711264};
+const sizes = {"main.dart.js":3494102,"canvaskit/canvaskit.wasm":7284602,"canvaskit/chromium/canvaskit.wasm":5428806,"assets/packages/flutter_scene/flutter_scene_generated/opengl_es/material.physical.cd85c4c6.shaderbundle":2283720,"assets/packages/flutter_scene/flutter_scene_generated/opengl_es/shaderbundle.base.9b7be096.shaderbundle":1711264};
 
 const byId = (id) => document.getElementById(id);
 const wait = byId('wait');
@@ -126,7 +126,7 @@ async function prepareGraphics() {
   const gl = document.createElement('canvas').getContext('webgl2');
   const parallel = gl && gl.getExtension('KHR_parallel_shader_compile');
   if (!parallel) return;
-  const reply = await fetch('programs.json?v=1798166674592');
+  const reply = await fetch('programs.json?v=1798172366240');
   if (!reply.ok) return;
   const programs = await reply.json();
   const pending = programs.map((each) => {
@@ -170,7 +170,7 @@ function start() {
     }, 8000);
   }
   const script = document.createElement('script');
-  script.src = 'flutter_bootstrap.js?v=1798166674592';
+  script.src = 'flutter_bootstrap.js?v=1798172366240';
   script.onerror = () => show('error');
   document.body.append(script);
   const guard = setInterval(() => {

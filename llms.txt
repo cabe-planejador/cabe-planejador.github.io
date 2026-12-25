@@ -1,6 +1,6 @@
 # Cabe?, planejador de quarto 3D
 
-> Planejador de quarto 3D online grátis: monta o cômodo com medidas, para ver se os móveis cabem antes de comprar. Em português. Abre no navegador, sem instalar; há app para Android. Versão de testes.
+> Planejador de quarto 3D online grátis: monta o cômodo com medidas, para ver se os móveis cabem antes de comprar. Em português. Abre no navegador, sem instalar; há app para Android, Windows e Linux. Versão de testes.
 
 ## O que a versão de testes faz
 
@@ -8,8 +8,11 @@
 - Mais de 50 peças, com medidas que podem ser ajustadas.
 - Avisa quando um móvel trava a porta, atravessa a parede, encosta em outro ou cobre a janela.
 - Planta e 3D, de dia e à noite, com duas versões para comparar (Opção A e Opção B).
-- O app instalado funciona sem internet. No navegador, precisa da internet para abrir. Não tem conta.
+- O app de Android funciona sem internet. No navegador, precisa da internet para abrir. Não tem conta.
 - Cada projeto fica salvo no aparelho ou no navegador em que foi montado.
+- App para Windows: Windows 10 ou 11, 64 bits. Versão de testes, sem assinatura paga.
+- App para Linux: 64 bits com GTK 3 e OpenGL. Versão de testes, sem assinatura paga.
+- Ainda não há arquivo para Mac.
 - Android 10 ou mais novo. Ainda não testado em iPhone.
 
 ## Páginas
