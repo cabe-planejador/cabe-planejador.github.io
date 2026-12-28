@@ -147,13 +147,39 @@ async function prepareGraphics() {
   });
 }
 
+/* The picture ends before the shadow of the room does. Only what is faint is faded near the edges, so nothing of the
+   room itself is lost, also in a picture kept from an earlier visit. */
+function showRoom(source) {
+  const image = new Image();
+  image.onload = () => {
+    const canvas = document.createElement('canvas');
+    const { width, height } = image;
+    canvas.width = width;
+    canvas.height = height;
+    const paint = canvas.getContext('2d');
+    paint.drawImage(image, 0, 0);
+    const picture = paint.getImageData(0, 0, width, height);
+    const reach = width * 0.09;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const at = (y * width + x) * 4 + 3;
+        const near = Math.min(x, width - 1 - x, height - 1 - y);
+        if (near < reach && picture.data[at] < 64) picture.data[at] *= near / reach;
+      }
+    }
+    paint.putImageData(picture, 0, 0);
+    room.src = canvas.toDataURL();
+    room.hidden = false;
+  };
+  image.src = source;
+}
+
 function start() {
   offerAndroid();
   const photo = read('cabe.photo');
   const returning = read('cabe.opened') !== null;
   if (photo || !returning) {
-    room.src = photo ?? 'first-room.webp';
-    room.hidden = false;
+    showRoom(photo ?? 'first-room.webp');
   }
   if (!document.createElement('canvas').getContext('webgl2')) {
     show('flat');
